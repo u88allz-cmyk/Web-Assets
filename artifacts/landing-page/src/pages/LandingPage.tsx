@@ -300,9 +300,9 @@ export default function LandingPage() {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">연락처</label>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-gray-600 bg-gray-100 px-3 py-3 rounded-xl border border-gray-200">010</span>
-                  <span className="text-gray-400">-</span>
+                <div className="flex items-center gap-1.5 w-full overflow-hidden">
+                  <span className="shrink-0 text-sm font-semibold text-gray-600 bg-gray-100 px-2.5 py-3 rounded-xl border border-gray-200">010</span>
+                  <span className="shrink-0 text-gray-400 text-sm">-</span>
                   <input
                     type="tel"
                     maxLength={4}
@@ -314,9 +314,9 @@ export default function LandingPage() {
                       setPhone1(v);
                       if (v.length === 4) phone3Ref.current?.focus();
                     }}
-                    className="flex-1 border border-gray-200 rounded-xl px-3 py-3 text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="min-w-0 flex-1 border border-gray-200 rounded-xl px-2 py-3 text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-400"
                   />
-                  <span className="text-gray-400">-</span>
+                  <span className="shrink-0 text-gray-400 text-sm">-</span>
                   <input
                     type="tel"
                     maxLength={4}
@@ -327,7 +327,7 @@ export default function LandingPage() {
                       const v = e.target.value.replace(/\D/g, "");
                       setPhone2(v);
                     }}
-                    className="flex-1 border border-gray-200 rounded-xl px-3 py-3 text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    className="min-w-0 flex-1 border border-gray-200 rounded-xl px-2 py-3 text-sm text-center focus:outline-none focus:ring-2 focus:ring-blue-400"
                   />
                 </div>
                 <div className="flex items-center gap-2 mt-2">
