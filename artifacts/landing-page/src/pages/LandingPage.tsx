@@ -161,16 +161,12 @@ export default function LandingPage() {
     formData.append("직업상태", jobStatus);
 
     try {
-      const res = await fetch("/", {
+      await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData.toString(),
       });
-      if (res.ok || res.type === "opaque") {
-        alert("접수되었습니다.");
-      }
     } catch {
-      alert("접수되었습니다.");
     }
 
     setIsSubmitting(false);
@@ -184,12 +180,10 @@ export default function LandingPage() {
       <div
         className="relative flex-1 min-h-[280px] md:min-h-screen flex flex-col justify-between p-8 md:p-12"
         style={{
-          backgroundImage: "url(/bg.png)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
+          background: "linear-gradient(160deg, #1e293b 0%, #334155 50%, #1e293b 100%)",
         }}
       >
-        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0" style={{ background: "rgba(15,23,42,0.15)" }} />
 
         <div className="relative z-10 flex flex-col justify-center flex-1 gap-4">
           <p className="text-white text-xl md:text-2xl font-bold leading-snug">익명 보장과 최단기일 접수</p>
@@ -401,7 +395,7 @@ export default function LandingPage() {
 
         <footer className="px-6 md:px-10 pb-4 pt-2">
           <p className="text-xs text-gray-400 text-center">
-            업체명: 법무법인 나란 / 고객센터: 010-7488-1425
+            업체명: 법무법인 나란
           </p>
         </footer>
       </div>
