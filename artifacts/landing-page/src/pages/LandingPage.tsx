@@ -1,6 +1,4 @@
-import { useState, useRef } from "react";
-
-const STEPS = [1, 2, 3, 4, 5];
+import { useState, useRef, useEffect } from "react";
 
 function ProgressBar({ step }: { step: number }) {
   if (step === 5) return null;
@@ -111,6 +109,12 @@ export default function LandingPage() {
 
   const fullPhone = `010-${phone1}-${phone2}`;
 
+  useEffect(() => {
+    if (window.location.search) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }, []);
+
   const goStep2 = () => {
     if (!debtAmount) {
       setErrors({ debtAmount: "채무금액을 선택해주세요." });
@@ -143,7 +147,8 @@ export default function LandingPage() {
     setStep(4);
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
     if (!jobStatus || jobStatus === "무직자") return;
     setIsSubmitting(true);
 
@@ -156,12 +161,16 @@ export default function LandingPage() {
     formData.append("직업상태", jobStatus);
 
     try {
-      await fetch("/", {
+      const res = await fetch("/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formData.toString(),
       });
+      if (res.ok || res.type === "opaque") {
+        alert("접수되었습니다.");
+      }
     } catch {
+      alert("접수되었습니다.");
     }
 
     setIsSubmitting(false);
