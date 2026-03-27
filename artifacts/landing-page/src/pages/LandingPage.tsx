@@ -150,6 +150,8 @@ export default function LandingPage() {
     setStep(3);
   };
 
+  const goBack = () => setStep((s) => Math.max(1, s - 1));
+
   const goStep4 = () => {
     const errs: Record<string, string> = {};
     if (!name.trim()) errs.name = "성함을 입력해주세요.";
@@ -271,13 +273,22 @@ export default function LandingPage() {
             {errors.consultType && (
               <p className="text-red-500 text-sm mt-2">{errors.consultType}</p>
             )}
-            <button
-              type="button"
-              onClick={goStep3}
-              className="mt-5 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
-            >
-              다음
-            </button>
+            <div className="flex gap-3 mt-5">
+              <button
+                type="button"
+                onClick={goBack}
+                className="w-1/3 py-4 border border-gray-300 text-gray-600 rounded-xl font-bold text-sm hover:bg-gray-50 transition-colors"
+              >
+                이전
+              </button>
+              <button
+                type="button"
+                onClick={goStep3}
+                className="flex-1 py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
+              >
+                다음
+              </button>
+            </div>
           </div>
 
           <div className={`transition-all duration-300 ${step === 3 ? "block" : "hidden"}`}>
@@ -365,13 +376,22 @@ export default function LandingPage() {
               {errors.privacy && <p className="text-red-500 text-xs">{errors.privacy}</p>}
             </div>
 
-            <button
-              type="button"
-              onClick={goStep4}
-              className="mt-5 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
-            >
-              다음
-            </button>
+            <div className="flex gap-3 mt-5">
+              <button
+                type="button"
+                onClick={goBack}
+                className="w-1/3 py-4 border border-gray-300 text-gray-600 rounded-xl font-bold text-sm hover:bg-gray-50 transition-colors"
+              >
+                이전
+              </button>
+              <button
+                type="button"
+                onClick={goStep4}
+                className="flex-1 py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
+              >
+                다음
+              </button>
+            </div>
           </div>
 
           <div className={`transition-all duration-300 ${step === 4 ? "block" : "hidden"}`}>
@@ -391,14 +411,23 @@ export default function LandingPage() {
                 죄송합니다. 현재 무직자는 신청이 불가합니다.
               </p>
             )}
-            <button
-              type="button"
-              onClick={handleSubmit}
-              disabled={!jobStatus || jobStatus === "무직자" || isSubmitting}
-              className="mt-5 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? "제출 중..." : "신청하기"}
-            </button>
+            <div className="flex gap-3 mt-5">
+              <button
+                type="button"
+                onClick={goBack}
+                className="w-1/3 py-4 border border-gray-300 text-gray-600 rounded-xl font-bold text-sm hover:bg-gray-50 transition-colors"
+              >
+                이전
+              </button>
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={!jobStatus || jobStatus === "무직자" || isSubmitting}
+                className="flex-1 py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                {isSubmitting ? "제출 중..." : "신청하기"}
+              </button>
+            </div>
           </div>
 
           <div className={`py-12 text-center transition-all duration-300 ${step === 5 ? "block" : "hidden"}`}>
