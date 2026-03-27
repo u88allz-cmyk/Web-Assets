@@ -115,6 +115,23 @@ export default function LandingPage() {
     }
   }, []);
 
+  useEffect(() => {
+    if (step !== 5) return;
+    const timer = setTimeout(() => {
+      setStep(1);
+      setDebtAmount("");
+      setConsultType("");
+      setName("");
+      setPhone1("");
+      setPhone2("");
+      setSafeNumber(false);
+      setPrivacyAgree(false);
+      setJobStatus("");
+      setErrors({});
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [step]);
+
   const goStep2 = () => {
     if (!debtAmount) {
       setErrors({ debtAmount: "채무금액을 선택해주세요." });
@@ -386,9 +403,9 @@ export default function LandingPage() {
 
           <div className={`flex-1 flex flex-col items-center justify-center py-12 transition-all duration-300 ${step === 5 ? "flex" : "hidden"}`}>
             <div className="text-center space-y-4">
-              <div className="text-5xl mb-4">✅</div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900">신청해 주셔서 감사합니다.</h2>
+              <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900">접수되었습니다.</h2>
               <p className="text-gray-500 text-base">담당자가 확인 후 신속하게 연락드리겠습니다.</p>
+              <p className="text-gray-300 text-xs mt-6">잠시 후 처음 화면으로 돌아갑니다...</p>
             </div>
           </div>
         </div>
