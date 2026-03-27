@@ -195,7 +195,7 @@ export default function LandingPage() {
       {showModal && <PrivacyModal onClose={() => setShowModal(false)} />}
 
       <div
-        className="relative flex-1 min-h-[280px] md:min-h-screen flex flex-col justify-between p-8 md:p-12"
+        className="relative flex-1 min-h-[180px] md:min-h-screen flex flex-col justify-between p-6 md:p-12"
         style={{
           background: "linear-gradient(160deg, #1e293b 0%, #334155 50%, #1e293b 100%)",
         }}
@@ -215,8 +215,8 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <div className="flex-1 bg-white flex flex-col min-h-screen">
-        <div className="flex-1 flex flex-col p-6 md:p-10 max-w-md w-full mx-auto">
+      <div className="flex-1 bg-white flex flex-col">
+        <div className="flex flex-col p-6 md:p-10 max-w-md w-full mx-auto">
           <ProgressBar step={step} />
 
           <form
@@ -232,9 +232,9 @@ export default function LandingPage() {
             <input type="hidden" name="직업상태" />
           </form>
 
-          <div className={`flex-1 flex flex-col transition-all duration-300 ${step === 1 ? "block" : "hidden"}`}>
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">채무금액을 선택해주세요</h2>
-            <div className="space-y-3 flex-1">
+          <div className={`transition-all duration-300 ${step === 1 ? "block" : "hidden"}`}>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-5">채무금액을 선택해주세요</h2>
+            <div className="space-y-3">
               {["5,000만원 미만", "5,000만원 이상", "1억원 이상"].map((v) => (
                 <SelectButton
                   key={v}
@@ -250,15 +250,15 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={goStep2}
-              className="mt-8 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
+              className="mt-5 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
             >
               다음
             </button>
           </div>
 
-          <div className={`flex-1 flex flex-col transition-all duration-300 ${step === 2 ? "block" : "hidden"}`}>
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">상담분야를 선택해주세요</h2>
-            <div className="space-y-3 flex-1">
+          <div className={`transition-all duration-300 ${step === 2 ? "block" : "hidden"}`}>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-5">상담분야를 선택해주세요</h2>
+            <div className="space-y-3">
               {["개인회생", "개인파산"].map((v) => (
                 <SelectButton
                   key={v}
@@ -274,17 +274,17 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={goStep3}
-              className="mt-8 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
+              className="mt-5 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
             >
               다음
             </button>
           </div>
 
-          <div className={`flex-1 flex flex-col transition-all duration-300 ${step === 3 ? "block" : "hidden"}`}>
+          <div className={`transition-all duration-300 ${step === 3 ? "block" : "hidden"}`}>
             <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">실시간으로 탕감 금액을 안내드립니다</h2>
-            <p className="text-gray-500 text-sm mb-6">정확한 정보를 입력해주시면 빠르게 안내드립니다.</p>
+            <p className="text-gray-500 text-sm mb-4">정확한 정보를 입력해주시면 빠르게 안내드립니다.</p>
 
-            <div className="space-y-4 flex-1">
+            <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">성함</label>
                 <input
@@ -368,15 +368,15 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={goStep4}
-              className="mt-8 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
+              className="mt-5 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
             >
               다음
             </button>
           </div>
 
-          <div className={`flex-1 flex flex-col transition-all duration-300 ${step === 4 ? "block" : "hidden"}`}>
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">현재 직업 상태를 선택해주세요</h2>
-            <div className="space-y-3 flex-1">
+          <div className={`transition-all duration-300 ${step === 4 ? "block" : "hidden"}`}>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-5">현재 직업 상태를 선택해주세요</h2>
+            <div className="space-y-3">
               {["직장인", "사업자", "무직자"].map((v) => (
                 <SelectButton
                   key={v}
@@ -395,13 +395,13 @@ export default function LandingPage() {
               type="button"
               onClick={handleSubmit}
               disabled={!jobStatus || jobStatus === "무직자" || isSubmitting}
-              className="mt-8 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="mt-5 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {isSubmitting ? "제출 중..." : "신청하기"}
             </button>
           </div>
 
-          <div className={`flex-1 flex flex-col items-center justify-center py-12 transition-all duration-300 ${step === 5 ? "flex" : "hidden"}`}>
+          <div className={`py-12 text-center transition-all duration-300 ${step === 5 ? "block" : "hidden"}`}>
             <div className="text-center space-y-4">
               <h2 className="text-2xl md:text-3xl font-extrabold text-gray-900">접수되었습니다.</h2>
               <p className="text-gray-500 text-base">담당자가 확인 후 신속하게 연락드리겠습니다.</p>
