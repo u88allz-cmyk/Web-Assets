@@ -214,7 +214,7 @@ export default function LandingPage() {
         <div className="relative z-10 flex flex-col flex-1">
 
           {/* 상단 영역 — 로고를 하단에 배치 (텍스트와 완전 독립) */}
-          <div className="flex-[3] flex flex-col justify-end items-center pb-4">
+          <div className="flex-[3] flex flex-col justify-end items-center pb-1">
             <img
               src="/logo-naran.png"
               alt="법무법인 나란"
