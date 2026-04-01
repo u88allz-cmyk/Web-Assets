@@ -211,31 +211,28 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        <div className="relative z-10 flex flex-col justify-end md:justify-between flex-1">
-          {/* 로고 — absolute로 최상단 고정, 컨테이너 높이 충분히 확보 */}
+        <div className="relative z-10 flex flex-col justify-end flex-1 pb-10 md:pb-0">
+          {/* 로고 — 두 변호사 사이 중앙 최상단, 넉넉한 컨테이너로 잘림 방지 */}
           <div style={{
-            position: "absolute", top: 0, left: 0,
+            position: "absolute", top: 0,
+            left: "50%", transform: "translateX(-50%)",
             overflow: "hidden",
-            width: "clamp(200px, 25vw, 360px)",
-            height: "clamp(75px, 8vw, 95px)",
+            width: "clamp(220px, 28vw, 390px)",
+            height: "clamp(100px, 12vw, 155px)",
           }}>
             <img
               src="/logo-naran.png"
               alt="법무법인 나란"
               style={{
                 filter: "brightness(0) invert(1)",
-                width: "clamp(200px, 25vw, 360px)",
-                marginTop: "clamp(-213px, -14.8vw, -100px)",
-                marginLeft: "clamp(-18px, -2.2vw, -32px)",
+                width: "clamp(220px, 28vw, 390px)",
+                marginTop: "clamp(-220px, -13vw, -90px)",
               }}
             />
           </div>
 
-          {/* 데스크탑용 justify-between 기준점 */}
-          <div className="hidden md:block" />
-
           {/* 카피 */}
-          <div className="flex flex-col gap-1.5 md:gap-4 px-4 md:px-8 pb-2 md:pb-0 md:py-0">
+          <div className="flex flex-col gap-1.5 md:gap-4 px-4 md:px-8 pb-2 md:pb-4">
             <p className="text-white text-xs md:text-base font-bold tracking-wide">
               상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
             </p>
