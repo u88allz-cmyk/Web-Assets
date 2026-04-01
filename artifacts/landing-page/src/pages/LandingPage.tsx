@@ -196,10 +196,7 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col md:flex-row font-pretendard">
       {showModal && <PrivacyModal onClose={() => setShowModal(false)} />}
 
-      <div
-        className="relative flex-1 min-h-[420px] md:min-h-screen flex flex-col"
-        style={{ paddingTop: 50 }}
-      >
+      <div className="relative flex-1 min-h-[420px] md:min-h-screen flex flex-col">
         <div className="absolute inset-0 flex">
           <img
             src="/lawyer-male.jpg"
@@ -214,14 +211,14 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        {/* 로고 — 반응형: 모바일 130px/left:40px, 데스크탑 180px/left:15px */}
-        <img
-          src="/logo-naran.png"
-          alt="법무법인 나란"
-          className="logo-img"
-        />
+        <div className="relative z-10 flex flex-col justify-center items-center flex-1">
 
-        <div className="relative z-10 flex flex-col justify-center flex-1">
+          {/* 로고 — 복사 텍스트 위 중앙, 투명 여백 margin-top 음수로 흡수 */}
+          <img
+            src="/logo-naran.png"
+            alt="법무법인 나란"
+            className="logo-img"
+          />
 
           {/* 카피 — 중앙 정렬 */}
           <div className="flex flex-col gap-1.5 md:gap-4 px-4 md:px-8 pb-2 md:pb-4 text-center">
