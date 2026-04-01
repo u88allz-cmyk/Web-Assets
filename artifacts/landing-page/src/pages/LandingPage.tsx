@@ -211,11 +211,23 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
+        {/* 로고 — 외부 패널 직접 자식, flex 레이아웃 영향 없음 */}
+        <img
+          src="/logo-naran.png"
+          alt="법무법인 나란"
+          style={{
+            position: "absolute",
+            top: 30,
+            left: 40,
+            zIndex: 9999,
+            width: 180,
+            height: "auto",
+            objectFit: "contain",
+            filter: "brightness(0) invert(1)",
+          }}
+        />
+
         <div className="relative z-10 flex flex-col justify-center flex-1">
-          {/* 로고 — !important CSS 클래스로 강제 좌상단 고정, overflow:hidden으로 PNG 투명 여백 제거 */}
-          <div className="logo-container">
-            <img src="/logo-naran.png" alt="법무법인 나란" />
-          </div>
 
           {/* 카피 — 중앙 정렬 */}
           <div className="flex flex-col gap-1.5 md:gap-4 px-4 md:px-8 pb-2 md:pb-4 text-center">

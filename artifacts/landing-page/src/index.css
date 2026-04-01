@@ -83,16 +83,3 @@
   }
 }
 
-/* 로고: 잘림 없이 원본 이미지 전체 표시 */
-.logo-container {
-  position: absolute !important;
-  top: 20px !important;
-  left: 20px !important;
-  z-index: 20 !important;
-}
-.logo-container img {
-  width: 180px !important;
-  height: auto !important;
-  object-fit: contain !important;
-  filter: brightness(0) invert(1) !important;
-}
