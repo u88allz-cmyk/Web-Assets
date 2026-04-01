@@ -196,7 +196,7 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col md:flex-row font-pretendard">
       {showModal && <PrivacyModal onClose={() => setShowModal(false)} />}
 
-      <div className="relative flex-1 min-h-[260px] md:min-h-screen flex flex-col overflow-hidden">
+      <div className="relative flex-1 min-h-[340px] md:min-h-screen flex flex-col overflow-hidden">
         <div className="absolute inset-0 flex">
           <img
             src="/lawyer-male.jpg"
@@ -211,44 +211,44 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        <div className="relative z-10 flex flex-col justify-between flex-1">
-          {/* 로고 — absolute로 최상단 고정 */}
+        <div className="relative z-10 flex flex-col justify-end md:justify-between flex-1">
+          {/* 로고 — absolute로 최상단 고정, 컨테이너 높이 충분히 확보 */}
           <div style={{
             position: "absolute", top: 0, left: 0,
             overflow: "hidden",
-            width: "clamp(220px, 25vw, 360px)",
-            height: "clamp(50px, 6vw, 80px)",
+            width: "clamp(200px, 25vw, 360px)",
+            height: "clamp(70px, 8vw, 95px)",
           }}>
             <img
               src="/logo-naran.png"
               alt="법무법인 나란"
               style={{
                 filter: "brightness(0) invert(1)",
-                width: "clamp(220px, 25vw, 360px)",
-                marginTop: "clamp(-130px, -14.8vw, -213px)",
-                marginLeft: "clamp(-20px, -2.2vw, -32px)",
+                width: "clamp(200px, 25vw, 360px)",
+                marginTop: "clamp(-115px, -14.8vw, -213px)",
+                marginLeft: "clamp(-18px, -2.2vw, -32px)",
               }}
             />
           </div>
 
-          {/* justify-between 기준점용 빈 spacer (로고 자리) */}
-          <div />
+          {/* 데스크탑용 justify-between 기준점 */}
+          <div className="hidden md:block" />
 
-          {/* 카피 — 이전과 동일한 중간 위치 */}
-          <div className="flex flex-col gap-2 md:gap-4 px-4 md:px-8 py-4 md:py-0">
-            <p className="text-white text-sm md:text-base font-bold tracking-wide">
+          {/* 카피 */}
+          <div className="flex flex-col gap-1.5 md:gap-4 px-4 md:px-8 pb-2 md:pb-0 md:py-0">
+            <p className="text-white text-xs md:text-base font-bold tracking-wide">
               상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
             </p>
-            <p className="text-white text-xl md:text-3xl font-extrabold leading-snug">
+            <p className="text-white text-base md:text-3xl font-extrabold leading-snug">
               별도의 비용 없이<br />무방문 간단 상담으로<br />하루라도 빠르게
             </p>
-            <p className="text-blue-400 text-xl md:text-3xl font-extrabold leading-snug">
+            <p className="text-blue-400 text-base md:text-3xl font-extrabold leading-snug">
               수천만원의 빚과 이자에서<br />벗어나세요
             </p>
           </div>
 
-          {/* 주의사항 — 하단 */}
-          <div className="space-y-1 px-4 md:px-8 pb-4 md:pb-6">
+          {/* 주의사항 — 하단 (모바일 숨김) */}
+          <div className="hidden md:block space-y-1 px-4 md:px-8 pb-4 md:pb-6">
             <p className="text-white/50 text-xs">• 채무보다 재산이 많으면 신청이 불가합니다.</p>
             <p className="text-white/50 text-xs">• 채무금 1,000만원 미만은 상담이 불가합니다.</p>
             <p className="text-white/50 text-xs">• 면책 후 5년이 지나지 않았다면 신청이 불가합니다.</p>
