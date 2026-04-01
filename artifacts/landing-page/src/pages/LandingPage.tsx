@@ -219,14 +219,14 @@ export default function LandingPage() {
             style={{
               filter: "brightness(0) invert(1)",
               width: "clamp(220px, 26vw, 360px)",
-              marginTop: "clamp(-68px, -8vw, -108px)",
+              marginTop: "clamp(-80px, -12vw, -175px)",
               marginLeft: "clamp(-20px, -2vw, -32px)",
             }}
           />
 
           {/* 카피 — 로고 바로 아래에서 시작 */}
           <div className="flex flex-col gap-2 md:gap-4 px-4 md:px-8 mt-4 md:mt-8">
-            <p className="text-white/80 text-sm md:text-base font-semibold tracking-wide">
+            <p className="text-white text-sm md:text-base font-bold tracking-wide">
               상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
             </p>
             <p className="text-white text-xl md:text-3xl font-extrabold leading-snug">
