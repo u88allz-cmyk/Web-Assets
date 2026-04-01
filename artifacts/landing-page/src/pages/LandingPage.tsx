@@ -4,7 +4,7 @@ function ProgressBar({ step }: { step: number }) {
   if (step === 5) return null;
   const pct = step === 1 ? 25 : step === 2 ? 50 : step === 3 ? 75 : 100;
   return (
-    <div className="mb-6">
+    <div className="mb-4">
       <div className="flex justify-between text-xs text-gray-400 mb-1">
         <span>진행률</span>
         <span>{pct}%</span>
@@ -35,7 +35,7 @@ function SelectButton({
     <button
       type="button"
       onClick={onClick}
-      className={`w-full px-4 py-4 rounded-xl border-2 text-left text-sm font-medium transition-all duration-200 cursor-pointer ${
+      className={`w-full px-4 py-3 rounded-xl border-2 text-left text-sm font-medium transition-all duration-200 cursor-pointer ${
         selected
           ? "border-blue-500 bg-blue-50 text-blue-700"
           : "border-gray-200 bg-gray-50 text-gray-700 hover:border-blue-300 hover:bg-blue-50/40"
@@ -196,7 +196,7 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col md:flex-row font-pretendard">
       {showModal && <PrivacyModal onClose={() => setShowModal(false)} />}
 
-      <div className="relative flex-1 min-h-[340px] md:min-h-screen flex flex-col overflow-hidden">
+      <div className="relative flex-1 min-h-[420px] md:min-h-screen flex flex-col overflow-hidden">
         <div className="absolute inset-0 flex">
           <img
             src="/lawyer-male.jpg"
@@ -217,7 +217,7 @@ export default function LandingPage() {
             position: "absolute", top: 0, left: 0,
             overflow: "hidden",
             width: "clamp(200px, 25vw, 360px)",
-            height: "clamp(70px, 8vw, 95px)",
+            height: "clamp(75px, 8vw, 95px)",
           }}>
             <img
               src="/logo-naran.png"
@@ -225,7 +225,7 @@ export default function LandingPage() {
               style={{
                 filter: "brightness(0) invert(1)",
                 width: "clamp(200px, 25vw, 360px)",
-                marginTop: "clamp(-115px, -14.8vw, -213px)",
+                marginTop: "clamp(-213px, -14.8vw, -100px)",
                 marginLeft: "clamp(-18px, -2.2vw, -32px)",
               }}
             />
@@ -247,8 +247,8 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* 주의사항 — 하단 (모바일 숨김) */}
-          <div className="hidden md:block space-y-1 px-4 md:px-8 pb-4 md:pb-6">
+          {/* 주의사항 — 하단 */}
+          <div className="space-y-1 px-4 md:px-8 pb-4 md:pb-6">
             <p className="text-white/50 text-xs">• 채무보다 재산이 많으면 신청이 불가합니다.</p>
             <p className="text-white/50 text-xs">• 채무금 1,000만원 미만은 상담이 불가합니다.</p>
             <p className="text-white/50 text-xs">• 면책 후 5년이 지나지 않았다면 신청이 불가합니다.</p>
@@ -257,7 +257,7 @@ export default function LandingPage() {
       </div>
 
       <div className="flex-1 bg-white flex flex-col">
-        <div className="flex flex-col p-6 md:p-10 max-w-md w-full mx-auto">
+        <div className="flex flex-col p-4 md:p-10 max-w-md w-full mx-auto">
           <ProgressBar step={step} />
 
           <form
@@ -274,7 +274,7 @@ export default function LandingPage() {
           </form>
 
           <div className={`transition-all duration-300 ${step === 1 ? "block" : "hidden"}`}>
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-5">채무금액을 선택해주세요</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">채무금액을 선택해주세요</h2>
             <div className="space-y-3">
               {["5,000만원 미만", "5,000만원 이상", "1억원 이상"].map((v) => (
                 <SelectButton
@@ -291,14 +291,14 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={goStep2}
-              className="mt-5 w-full py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
+              className="mt-4 w-full py-3 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
             >
               다음
             </button>
           </div>
 
           <div className={`transition-all duration-300 ${step === 2 ? "block" : "hidden"}`}>
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-5">상담분야를 선택해주세요</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">상담분야를 선택해주세요</h2>
             <div className="space-y-3">
               {["개인회생", "개인파산"].map((v) => (
                 <SelectButton
@@ -323,7 +323,7 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={goStep3}
-                className="flex-1 py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
+                className="flex-1 py-3 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
               >
                 다음
               </button>
@@ -426,7 +426,7 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={goStep4}
-                className="flex-1 py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
+                className="flex-1 py-3 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors"
               >
                 다음
               </button>
@@ -434,7 +434,7 @@ export default function LandingPage() {
           </div>
 
           <div className={`transition-all duration-300 ${step === 4 ? "block" : "hidden"}`}>
-            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-5">현재 직업 상태를 선택해주세요</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">현재 직업 상태를 선택해주세요</h2>
             <div className="space-y-3">
               {["직장인", "사업자", "무직자"].map((v) => (
                 <SelectButton
@@ -462,7 +462,7 @@ export default function LandingPage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={!jobStatus || jobStatus === "무직자" || isSubmitting}
-                className="flex-1 py-4 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex-1 py-3 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-gray-700 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? "제출 중..." : "신청하기"}
               </button>
