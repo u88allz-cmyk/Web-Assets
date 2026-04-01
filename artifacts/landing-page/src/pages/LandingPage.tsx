@@ -212,17 +212,27 @@ export default function LandingPage() {
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
         <div className="relative z-10 flex flex-col flex-1">
-          {/* 로고 — 이미지 내부 투명 여백을 음수 마진으로 잘라내어 최상단 구석에 위치 */}
-          <img
-            src="/logo-naran.png"
-            alt="법무법인 나란"
-            style={{
-              filter: "brightness(0) invert(1)",
-              width: "clamp(220px, 26vw, 360px)",
-              marginTop: "clamp(-80px, -12vw, -175px)",
-              marginLeft: "clamp(-20px, -2vw, -32px)",
-            }}
-          />
+          {/* 로고 — absolute로 최상단 고정, overflow hidden으로 PNG 내부 투명 여백 제거 */}
+          <div style={{
+            position: "absolute", top: 0, left: 0,
+            overflow: "hidden",
+            width: "clamp(220px, 25vw, 360px)",
+            height: "clamp(50px, 6vw, 80px)",
+          }}>
+            <img
+              src="/logo-naran.png"
+              alt="법무법인 나란"
+              style={{
+                filter: "brightness(0) invert(1)",
+                width: "clamp(220px, 25vw, 360px)",
+                marginTop: "clamp(-130px, -14.8vw, -213px)",
+                marginLeft: "clamp(-20px, -2.2vw, -32px)",
+              }}
+            />
+          </div>
+
+          {/* 로고 영역 확보용 spacer */}
+          <div style={{ height: "clamp(50px, 6vw, 80px)" }} />
 
           {/* 카피 — 로고 바로 아래에서 시작 */}
           <div className="flex flex-col gap-2 md:gap-4 px-4 md:px-8 mt-4 md:mt-8">
