@@ -212,34 +212,30 @@ export default function LandingPage() {
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
         <div className="relative z-10 flex flex-col justify-end flex-1 pb-10 md:pb-0">
-          {/* 로고 — 두 변호사 사이 중앙 최상단, 넉넉한 컨테이너로 잘림 방지 */}
-          <div style={{
-            position: "absolute", top: 0,
-            left: "50%", transform: "translateX(-50%)",
-            overflow: "hidden",
-            width: "clamp(220px, 28vw, 390px)",
-            height: "clamp(100px, 12vw, 155px)",
-          }}>
-            <img
-              src="/logo-naran.png"
-              alt="법무법인 나란"
-              style={{
-                filter: "brightness(0) invert(1)",
-                width: "clamp(220px, 28vw, 390px)",
-                marginTop: "clamp(-220px, -13vw, -90px)",
-              }}
-            />
-          </div>
+          {/* 로고 — 좌상단 고정, transform으로 내부 whitespace 제거 */}
+          <img
+            src="/logo-naran.png"
+            alt="법무법인 나란"
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              filter: "brightness(0) invert(1)",
+              width: "clamp(130px, 14vw, 200px)",
+              transform: "translateY(-59%)",
+              transformOrigin: "top left",
+            }}
+          />
 
           {/* 카피 */}
           <div className="flex flex-col gap-1.5 md:gap-4 px-4 md:px-8 pb-2 md:pb-4">
             <p className="text-white text-xs md:text-base font-bold tracking-wide">
               상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
             </p>
-            <p className="text-white text-base md:text-3xl font-extrabold leading-snug">
+            <p className="text-white text-lg md:text-3xl font-extrabold leading-snug">
               별도의 비용 없이<br />무방문 간단 상담으로<br />하루라도 빠르게
             </p>
-            <p className="text-blue-400 text-base md:text-3xl font-extrabold leading-snug">
+            <p className="text-blue-400 text-lg md:text-3xl font-extrabold leading-snug">
               수천만원의 빚과 이자에서<br />벗어나세요
             </p>
           </div>
