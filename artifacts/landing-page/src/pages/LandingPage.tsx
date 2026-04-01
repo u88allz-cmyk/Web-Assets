@@ -211,19 +211,17 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        <div className="relative z-10 flex flex-col justify-end flex-1 pb-10 md:pb-0">
-          {/* 로고 — 좌상단, translateY를 낮춰 잘림 방지 */}
+        <div className="relative z-10 flex flex-col justify-center flex-1">
+          {/* 로고 — transform 제거, top/left 여백으로 자연스럽게 배치 */}
           <img
             src="/logo-naran.png"
             alt="법무법인 나란"
             style={{
               position: "absolute",
-              top: 0,
-              left: 0,
+              top: 30,
+              left: 30,
               filter: "brightness(0) invert(1)",
               width: "clamp(130px, 14vw, 200px)",
-              transform: "translateY(-48%)",
-              transformOrigin: "top left",
             }}
           />
 
@@ -240,8 +238,8 @@ export default function LandingPage() {
             </p>
           </div>
 
-          {/* 주의사항 — 하단, 중앙 정렬 */}
-          <div className="space-y-1 px-4 md:px-8 pb-4 md:pb-6 text-center">
+          {/* 주의사항 — 절대 하단 고정 */}
+          <div className="absolute bottom-4 left-0 right-0 space-y-0.5 px-4 md:px-8 text-center">
             <p className="text-white/50 text-xs">• 채무보다 재산이 많으면 신청이 불가합니다.</p>
             <p className="text-white/50 text-xs">• 채무금 1,000만원 미만은 상담이 불가합니다.</p>
             <p className="text-white/50 text-xs">• 면책 후 5년이 지나지 않았다면 신청이 불가합니다.</p>
@@ -249,7 +247,7 @@ export default function LandingPage() {
         </div>
       </div>
 
-      <div className="flex-1 bg-white flex flex-col">
+      <div className="flex-1 bg-white flex flex-col justify-center">
         <div className="flex flex-col p-4 md:p-10 max-w-md w-full mx-auto">
           <ProgressBar step={step} />
 
