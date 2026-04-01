@@ -223,7 +223,7 @@ export default function LandingPage() {
           </div>
 
           {/* 하단 영역 — 텍스트 상단 정렬 */}
-          <div className="flex-[3] flex flex-col items-center pt-1 md:pt-0 md:-mt-8">
+          <div className="flex-[3] flex flex-col items-center -mt-4 md:-mt-8">
             <div className="flex flex-col gap-1.5 md:gap-4 px-4 md:px-8 text-center">
               <p className="text-white text-xs md:text-base font-bold tracking-wide">
                 상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
