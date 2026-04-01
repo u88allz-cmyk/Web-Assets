@@ -214,19 +214,11 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        {/* 로고 */}
+        {/* 로고 — 반응형: 모바일 130px/left:40px, 데스크탑 180px/left:15px */}
         <img
           src="/logo-naran.png"
           alt="법무법인 나란"
-          style={{
-            position: "absolute",
-            top: -60,
-            left: 30,
-            zIndex: 9999,
-            width: 180,
-            height: "auto",
-            filter: "brightness(0) invert(1)",
-          }}
+          className="logo-img"
         />
 
         <div className="relative z-10 flex flex-col justify-center flex-1">

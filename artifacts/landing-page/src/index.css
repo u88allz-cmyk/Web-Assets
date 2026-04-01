@@ -83,3 +83,21 @@
   }
 }
 
+/* 로고 반응형 */
+.logo-img {
+  position: absolute;
+  top: -60px;
+  left: 40px;
+  width: 130px;
+  height: auto;
+  filter: brightness(0) invert(1);
+  z-index: 9999;
+}
+
+@media (min-width: 768px) {
+  .logo-img {
+    left: 15px;
+    width: 180px;
+  }
+}
+
