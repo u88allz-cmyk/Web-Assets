@@ -211,26 +211,30 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        <div className="relative z-10 flex flex-col justify-center items-center flex-1">
+        <div className="relative z-10 flex flex-col flex-1">
 
-          {/* 로고 — 복사 텍스트 위 중앙, 투명 여백 margin-top 음수로 흡수 */}
-          <img
-            src="/logo-naran.png"
-            alt="법무법인 나란"
-            className="logo-img"
-          />
+          {/* 상단 영역 — 로고를 하단에 배치 (텍스트와 완전 독립) */}
+          <div className="flex-[2] flex flex-col justify-end items-center pb-4">
+            <img
+              src="/logo-naran.png"
+              alt="법무법인 나란"
+              className="logo-img"
+            />
+          </div>
 
-          {/* 카피 — 중앙 정렬 */}
-          <div className="flex flex-col gap-1.5 md:gap-4 px-4 md:px-8 pb-2 md:pb-4 text-center">
-            <p className="text-white text-xs md:text-base font-bold tracking-wide">
-              상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
-            </p>
-            <p className="text-white text-lg md:text-3xl font-extrabold leading-snug">
-              별도의 비용 없이<br />무방문 간단 상담으로<br />하루라도 빠르게
-            </p>
-            <p className="text-blue-400 text-lg md:text-3xl font-extrabold leading-snug">
-              수천만원의 빚과 이자에서<br />벗어나세요
-            </p>
+          {/* 하단 영역 — 텍스트 상단 정렬 */}
+          <div className="flex-[3] flex flex-col items-center pt-3 md:pt-5">
+            <div className="flex flex-col gap-1.5 md:gap-4 px-4 md:px-8 text-center">
+              <p className="text-white text-xs md:text-base font-bold tracking-wide">
+                상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
+              </p>
+              <p className="text-white text-lg md:text-3xl font-extrabold leading-snug">
+                별도의 비용 없이<br />무방문 간단 상담으로<br />하루라도 빠르게
+              </p>
+              <p className="text-blue-400 text-lg md:text-3xl font-extrabold leading-snug">
+                수천만원의 빚과 이자에서<br />벗어나세요
+              </p>
+            </div>
           </div>
 
           {/* 주의사항 — 절대 하단 고정 */}

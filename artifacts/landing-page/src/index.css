@@ -83,25 +83,21 @@
   }
 }
 
-/* 로고 — 복사 텍스트 위 중앙, 투명 여백 음수 margin으로 흡수 */
+/* 로고 — 상단 영역 하단에 배치, 투명 여백 음수 margin으로 흡수 */
 .logo-img {
   display: block;
-  margin-top: -50px;
+  margin-top: -90px;   /* 모바일 160px 너비 기준 투명 여백 ~90px 흡수 */
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: 20px;
-  width: 150px;
+  width: 160px;
   height: auto;
-  filter: brightness(0) invert(1);
-  position: relative;
-  z-index: 10;
+  filter: brightness(0) invert(1) contrast(1.2);
 }
 
 @media (min-width: 768px) {
   .logo-img {
-    margin-top: -75px;
-    margin-bottom: 32px;
-    width: 210px;
+    margin-top: -123px; /* 데스크탑 220px 너비 기준 투명 여백 ~123px 흡수 */
+    width: 220px;
   }
 }
 
