@@ -172,12 +172,12 @@ export default function LandingPage() {
     setIsSubmitting(true);
 
     const formData = new URLSearchParams();
-    formData.append("form-name", "consult_form");
-    formData.append("채무금액", debtAmount);
-    formData.append("상담분야", consultType);
-    formData.append("이름", name);
-    formData.append("연락처", safeNumber ? `안심번호 사용 (${fullPhone})` : fullPhone);
-    formData.append("직업상태", jobStatus);
+    formData.append("form-name", "consultation");
+    formData.append("debt_amount", debtAmount);
+    formData.append("consult_type", consultType);
+    formData.append("customer_name", name);
+    formData.append("phone", safeNumber ? `안심번호 사용 (${fullPhone})` : fullPhone);
+    formData.append("job_status", jobStatus);
 
     try {
       await fetch("/", {
@@ -260,16 +260,17 @@ export default function LandingPage() {
           <ProgressBar step={step} />
 
           <form
-            name="consult_form"
+            name="consultation"
             method="POST"
             data-netlify="true"
             className="hidden"
           >
-            <input type="hidden" name="채무금액" />
-            <input type="hidden" name="상담분야" />
-            <input type="hidden" name="이름" />
-            <input type="hidden" name="연락처" />
-            <input type="hidden" name="직업상태" />
+            <input type="hidden" name="form-name" value="consultation" />
+            <input type="hidden" name="debt_amount" />
+            <input type="hidden" name="consult_type" />
+            <input type="hidden" name="customer_name" />
+            <input type="hidden" name="phone" />
+            <input type="hidden" name="job_status" />
           </form>
 
           <div className={`transition-all duration-300 ${step === 1 ? "block" : "hidden"}`}>
@@ -338,7 +339,7 @@ export default function LandingPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-1">성함</label>
                 <input
                   type="text"
-                  name="이름"
+                  name="customer_name"
                   placeholder="성함을 입력해주세요"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
