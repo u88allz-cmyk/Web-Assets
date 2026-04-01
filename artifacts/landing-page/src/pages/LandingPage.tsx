@@ -219,20 +219,20 @@ export default function LandingPage() {
             style={{
               filter: "brightness(0) invert(1)",
               width: "clamp(220px, 26vw, 360px)",
-              marginTop: "clamp(-90px, -11vw, -145px)",
+              marginTop: "clamp(-68px, -8vw, -108px)",
               marginLeft: "clamp(-20px, -2vw, -32px)",
             }}
           />
 
           {/* 카피 — 로고 바로 아래에서 시작 */}
-          <div className="flex flex-col gap-2 md:gap-3 px-4 md:px-8 mt-3 md:mt-6">
-            <p className="text-white/90 text-lg md:text-2xl font-bold tracking-wide">
+          <div className="flex flex-col gap-2 md:gap-4 px-4 md:px-8 mt-4 md:mt-8">
+            <p className="text-white/80 text-sm md:text-base font-semibold tracking-wide">
               상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
             </p>
-            <p className="text-white text-base md:text-xl font-extrabold leading-snug">
+            <p className="text-white text-xl md:text-3xl font-extrabold leading-snug">
               별도의 비용 없이<br />무방문 간단 상담으로<br />하루라도 빠르게
             </p>
-            <p className="text-blue-400 text-base md:text-xl font-extrabold leading-snug">
+            <p className="text-blue-400 text-xl md:text-3xl font-extrabold leading-snug">
               수천만원의 빚과 이자에서<br />벗어나세요
             </p>
           </div>
