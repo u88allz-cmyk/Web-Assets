@@ -211,17 +211,21 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        <div className="relative z-10 flex flex-col justify-between flex-1 p-0 md:p-0">
-          <div className="p-1 md:p-2">
-            <img
-              src="/logo-naran.png"
-              alt="법무법인 나란"
-              className="h-28 md:h-44 w-auto"
-              style={{ filter: "brightness(0) invert(1)" }}
-            />
-          </div>
+        <div className="relative z-10 flex flex-col flex-1">
+          {/* 로고 — 이미지 내부 투명 여백을 음수 마진으로 잘라내어 최상단 구석에 위치 */}
+          <img
+            src="/logo-naran.png"
+            alt="법무법인 나란"
+            style={{
+              filter: "brightness(0) invert(1)",
+              width: "clamp(220px, 26vw, 360px)",
+              marginTop: "clamp(-68px, -8vw, -108px)",
+              marginLeft: "clamp(-20px, -2vw, -32px)",
+            }}
+          />
 
-          <div className="flex flex-col gap-3 md:gap-4 px-5 md:px-8 py-4 md:py-0">
+          {/* 카피 — 로고 바로 아래에서 시작 */}
+          <div className="flex flex-col gap-2 md:gap-4 px-4 md:px-8 mt-4 md:mt-8">
             <p className="text-white/80 text-sm md:text-base font-semibold tracking-wide">
               상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
             </p>
@@ -233,7 +237,8 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="space-y-1 px-5 md:px-8 pb-4 md:pb-6">
+          {/* 주의사항 — 하단에 고정 */}
+          <div className="mt-auto space-y-1 px-4 md:px-8 pb-4 md:pb-6">
             <p className="text-white/50 text-xs">• 채무보다 재산이 많으면 신청이 불가합니다.</p>
             <p className="text-white/50 text-xs">• 채무금 1,000만원 미만은 상담이 불가합니다.</p>
             <p className="text-white/50 text-xs">• 면책 후 5년이 지나지 않았다면 신청이 불가합니다.</p>
