@@ -218,8 +218,8 @@ export default function LandingPage() {
             alt="법무법인 나란"
             style={{
               position: "absolute",
-              top: 30,
-              left: 30,
+              top: 10,
+              left: 15,
               filter: "brightness(0) invert(1)",
               width: "clamp(130px, 14vw, 200px)",
             }}
