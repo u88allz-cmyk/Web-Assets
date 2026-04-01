@@ -86,11 +86,11 @@
 /* 로고 — 복사 텍스트 위 중앙, 투명 여백 음수 margin으로 흡수 */
 .logo-img {
   display: block;
-  margin-top: -72px;   /* 모바일: 130px 너비 기준 투명 여백 ~72px 상쇄 */
+  margin-top: -50px;
   margin-left: auto;
   margin-right: auto;
-  margin-bottom: 20px; /* 로고와 텍스트 사이 여유 */
-  width: 130px;
+  margin-bottom: 20px;
+  width: 150px;
   height: auto;
   filter: brightness(0) invert(1);
   position: relative;
@@ -99,9 +99,9 @@
 
 @media (min-width: 768px) {
   .logo-img {
-    margin-top: -100px;  /* 데스크탑: 180px 너비 기준 투명 여백 ~100px 상쇄 */
+    margin-top: -75px;
     margin-bottom: 32px;
-    width: 180px;
+    width: 210px;
   }
 }
 
