@@ -196,24 +196,48 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col md:flex-row font-pretendard">
       {showModal && <PrivacyModal onClose={() => setShowModal(false)} />}
 
-      <div
-        className="relative flex-1 min-h-[180px] md:min-h-screen flex flex-col justify-between p-6 md:p-12"
-        style={{
-          background: "linear-gradient(160deg, #1e293b 0%, #334155 50%, #1e293b 100%)",
-        }}
-      >
-        <div className="absolute inset-0" style={{ background: "rgba(15,23,42,0.15)" }} />
-
-        <div className="relative z-10 flex flex-col justify-center flex-1 gap-4">
-          <p className="text-white text-xl md:text-2xl font-bold leading-snug">익명 보장과 최단기일 접수</p>
-          <p className="text-white text-2xl md:text-4xl font-extrabold leading-tight">하루라도 빠르게</p>
-          <p className="text-blue-400 text-2xl md:text-4xl font-extrabold leading-tight">채무에서 벗어나세요</p>
+      <div className="relative flex-1 min-h-[260px] md:min-h-screen flex flex-col overflow-hidden">
+        <div className="absolute inset-0 flex">
+          <img
+            src="/lawyer-male.jpg"
+            alt="변호사"
+            className="w-1/2 h-full object-cover object-top"
+          />
+          <img
+            src="/lawyer-female.jpg"
+            alt="변호사"
+            className="w-1/2 h-full object-cover object-top"
+          />
         </div>
+        <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        <div className="relative z-10 mt-8 space-y-1">
-          <p className="text-white/60 text-xs">• 채무보다 재산이 많으면 신청이 불가합니다.</p>
-          <p className="text-white/60 text-xs">• 채무금 1,000만원 미만은 상담이 불가합니다.</p>
-          <p className="text-white/60 text-xs">• 면책 후 5년이 지나지 않았다면 신청이 불가합니다.</p>
+        <div className="relative z-10 flex flex-col justify-between flex-1 p-6 md:p-10">
+          <div>
+            <img
+              src="/logo-naran.png"
+              alt="법무법인 나란"
+              className="h-10 md:h-14 w-auto"
+              style={{ filter: "brightness(0) invert(1)" }}
+            />
+          </div>
+
+          <div className="flex flex-col gap-3 md:gap-4 py-6 md:py-0">
+            <p className="text-white/80 text-sm md:text-base font-semibold tracking-wide">
+              상담 비용 무료! &nbsp;완전 비공개 최단기일 접수
+            </p>
+            <p className="text-white text-xl md:text-3xl font-extrabold leading-snug">
+              별도의 비용 없이<br />무방문 간단 상담으로<br />하루라도 빠르게
+            </p>
+            <p className="text-blue-400 text-xl md:text-3xl font-extrabold leading-snug">
+              수천만원의 빚과 이자에서<br />벗어나세요
+            </p>
+          </div>
+
+          <div className="space-y-1 pb-2">
+            <p className="text-white/50 text-xs">• 채무보다 재산이 많으면 신청이 불가합니다.</p>
+            <p className="text-white/50 text-xs">• 채무금 1,000만원 미만은 상담이 불가합니다.</p>
+            <p className="text-white/50 text-xs">• 면책 후 5년이 지나지 않았다면 신청이 불가합니다.</p>
+          </div>
         </div>
       </div>
 
