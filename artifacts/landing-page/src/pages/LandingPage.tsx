@@ -248,6 +248,15 @@ export default function LandingPage() {
 
       <div className="flex-1 bg-white flex flex-col justify-center">
         <div className="flex flex-col p-4 md:p-10 max-w-md w-full mx-auto">
+          {/* N 심볼 — PC 전용, 진행률 위 중앙 */}
+          <div className="hidden md:flex justify-center mb-6">
+            <img
+              src="/logo-naran-symbol.png"
+              alt="나란 심볼"
+              className="w-32 h-auto"
+            />
+          </div>
+
           <ProgressBar step={step} />
 
           <form
