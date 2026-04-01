@@ -196,7 +196,10 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col md:flex-row font-pretendard">
       {showModal && <PrivacyModal onClose={() => setShowModal(false)} />}
 
-      <div className="relative flex-1 min-h-[420px] md:min-h-screen flex flex-col overflow-hidden">
+      <div
+        className="relative flex-1 min-h-[420px] md:min-h-screen flex flex-col"
+        style={{ paddingTop: 50 }}
+      >
         <div className="absolute inset-0 flex">
           <img
             src="/lawyer-male.jpg"
@@ -211,21 +214,17 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        {/* 로고 — 배경이미지로 투명 상단 여백을 자연스럽게 숨기고 visible 픽셀만 표시 */}
-        <div
-          aria-label="법무법인 나란 로고"
-          role="img"
+        {/* 로고 */}
+        <img
+          src="/logo-naran.png"
+          alt="법무법인 나란"
           style={{
             position: "absolute",
-            top: 18,
-            left: 28,
+            top: 30,
+            left: 30,
             zIndex: 9999,
-            width: 240,
-            height: 90,
-            backgroundImage: "url('/logo-naran.png')",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: "left bottom",
-            backgroundSize: "200px auto",
+            width: 180,
+            height: "auto",
             filter: "brightness(0) invert(1)",
           }}
         />
