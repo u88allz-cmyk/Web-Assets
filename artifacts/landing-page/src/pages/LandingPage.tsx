@@ -211,12 +211,12 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        <div className="relative z-10 flex flex-col justify-between flex-1 p-6 md:p-10">
+        <div className="relative z-10 flex flex-col justify-between flex-1 p-4 md:p-8">
           <div>
             <img
               src="/logo-naran.png"
               alt="법무법인 나란"
-              className="h-10 md:h-14 w-auto"
+              className="h-14 md:h-20 w-auto"
               style={{ filter: "brightness(0) invert(1)" }}
             />
           </div>
