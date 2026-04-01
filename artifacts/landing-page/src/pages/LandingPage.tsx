@@ -468,10 +468,10 @@ export default function LandingPage() {
           </div>
         </div>
 
-        <footer className="px-6 md:px-10 pb-4 pt-2">
-          <p className="text-xs text-gray-400 text-center">
-            업체명: 법무법인 나란
-          </p>
+        <footer className="px-6 md:px-10 pb-4 pt-2 space-y-0.5">
+          <p className="text-xs text-gray-800 text-center">업체명: 법무법인 나란</p>
+          <p className="text-xs text-gray-800 text-center">사업자등록번호: 221-85-21026</p>
+          <p className="text-xs text-gray-800 text-center">주소: 서울특별시 도봉구 도봉로 803, 1층, 2층(도봉동)</p>
         </footer>
       </div>
     </div>
