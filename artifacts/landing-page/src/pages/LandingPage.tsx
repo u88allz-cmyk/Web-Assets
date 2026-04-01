@@ -211,18 +211,21 @@ export default function LandingPage() {
         </div>
         <div className="absolute inset-0" style={{ background: "rgba(5,10,25,0.68)" }} />
 
-        {/* 로고 — 외부 패널 직접 자식, flex 레이아웃 영향 없음 */}
-        <img
-          src="/logo-naran.png"
-          alt="법무법인 나란"
+        {/* 로고 — 배경이미지로 투명 상단 여백을 자연스럽게 숨기고 visible 픽셀만 표시 */}
+        <div
+          aria-label="법무법인 나란 로고"
+          role="img"
           style={{
             position: "absolute",
-            top: 30,
-            left: 40,
+            top: 18,
+            left: 28,
             zIndex: 9999,
-            width: 180,
-            height: "auto",
-            objectFit: "contain",
+            width: 240,
+            height: 90,
+            backgroundImage: "url('/logo-naran.png')",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "left bottom",
+            backgroundSize: "200px auto",
             filter: "brightness(0) invert(1)",
           }}
         />
