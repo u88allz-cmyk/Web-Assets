@@ -220,7 +220,7 @@ export default function LandingPage() {
           alt="법무법인 나란"
           style={{
             position: "absolute",
-            top: 30,
+            top: -60,
             left: 30,
             zIndex: 9999,
             width: 180,
